@@ -6,6 +6,7 @@
 >
 > 1. **必须自行生成三码（SMBIOS）**：本仓库 `EFI/OC/config.plist` 已彻底脱敏并抹除个人三码（`SystemSerialNumber`、`MLB`、`SystemUUID`、`ROM`）。引导前请使用 [GenSMBIOS](https://github.com/corpnewt/GenSMBIOS) 或 OCAuxiliaryTools 为 **`MacBookPro16,2`** 重新生成并填入 `PlatformInfo -> Generic`。
 > 2. **必须安装 1401 显卡驱动（RTX 5060 独显驱动不包含在 EFI 中）**：本 EFI 屏蔽了 255HX 核显并已配好全部 OpenCore 引导参数，但 RTX 5060 的核心显卡驱动安装在系统 `/Library/Extensions` 中。**进系统后（或通过 1401 App）必须安装 [NullMoth NVIDIA Driver for macOS（1401 驱动）](https://github.com/nullmoth/nvidia-macos-driver)**（客户端项目：[nullmoth/1401](https://github.com/nullmoth/1401)，已测版本 `3.4.1`），BIOS 显卡模式需设为**独显直连**。
+> 3. **声卡杂音修复（必调）**：进入系统后请打开 **「音频 MIDI 设置」（Audio MIDI Setup）**，将「内建输出」格式改为 **`2 声道 24 位整数 48.0 kHz`**（使用默认格式会有杂音；若麦克风有杂音同理可调为 `48.0 kHz`）。
 
 ## 硬件配置 / Hardware Specifications
 
@@ -16,7 +17,7 @@
 | **核显 / iGPU** | Intel Arrow Lake Graphics (`8086:7d67`) — 已通过 `DeviceProperties` 屏蔽 |
 | **独显 / dGPU** | NVIDIA GeForce RTX 5060 Laptop GPU (`10de:2d19`, 8 GB，独显直连，需安装 **1401 驱动**) |
 | **内屏 / Display** | 3200 × 2000 HiDPI @ 240 Hz (Internal eDP) |
-| **声卡 / Audio** | Realtek ALC274 (`0x10EC0274`, `alcid=39` + `SimpleHDA` + `AppleALC`) |
+| **声卡 / Audio** | Realtek ALC274 (`0x10EC0274`, `alcid=39` + `SimpleHDA` + `AppleALC`，需在音频 MIDI 设置中设为 **2 声道 24 位整数 48.0 kHz**) |
 | **无线与蓝牙 / Wi-Fi & BT** | Intel CNVi Wi-Fi (`ForbiddenItlwm` + `BTLEAdvFixup`) & Bluetooth (`IntelBluetoothFirmware` + `BlueToolFixup`) |
 | **有线网卡 / Ethernet** | Realtek RTL812x (`RTL812xLucy`) |
 | **触控板 / Trackpad** | I2C HID (`UNIW0001` / `PNP0C50`) — **GPIO 中断模式（GPIO Interrupt Mode，`gpioPin=200`, `gpioIRQ=8`）** |
