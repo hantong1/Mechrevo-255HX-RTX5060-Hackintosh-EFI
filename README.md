@@ -54,3 +54,18 @@
   ```bash
   sudo sysctl -w debug.legioncpu.epp=80
   ```
+
+## 可选工具：修复外放起播卡顿 / 吞开头（`tools/AudioKeepAlive`）
+
+Realtek ALC274 外放功放芯片自带硬件全零静音自动关断（Zero-Detect），静音片刻后再次播放微信语音/视频开头会感觉“顿一下”。本仓库内置了轻量级原生 Swift 保活工具 [`tools/AudioKeepAlive`](tools/AudioKeepAlive/)：
+
+- **原理**：仅在默认输出为「内建扬声器」且屏幕点亮时，输出人耳及笔记本喇叭物理完全不可闻的 `-94 dBFS` 15 Hz 次声波信号，绕过功放自动关断。
+- **零副作用**：熄屏/睡眠或切换到蓝牙耳机（如 AirPods）时**自动暂停释放**，不影响自动 S3 睡眠和蓝牙续航，不修改 EFI。
+- **安装与卸载**：
+  ```bash
+  # 一键编译并配置开机自启（需 Xcode Command Line Tools）
+  ./tools/AudioKeepAlive/install.sh
+
+  # 一键卸载
+  ./tools/AudioKeepAlive/uninstall.sh
+  ```
