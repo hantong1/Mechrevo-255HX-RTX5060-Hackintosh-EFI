@@ -1,6 +1,6 @@
-# Mechrevo (Intel Core Ultra 7 255HX + RTX 5060 Laptop GPU) Hackintosh EFI
+# 机械革命 耀世 16U（Intel Core Ultra 7 255HX + RTX 5060）Hackintosh EFI
 
-适用于 **机械革命（同方模具 / Intel Core Ultra 7 255HX + RTX 5060 Laptop GPU）** 的 OpenCore `1.0.9` 黑苹果 EFI，测试系统为 **macOS 26 Tahoe (`26.7.3`)**。
+适用于 **机械革命 耀世 16U（Mechrevo Yaoshi 16 Ultra，同方模具 / Intel Core Ultra 7 255HX + RTX 5060 Laptop GPU）** 的 OpenCore `1.0.9` 黑苹果 EFI，测试系统为 **macOS 26 Tahoe (`26.7.3`)**。
 
 > ⚠️ **使用前必读（Important）**
 >
@@ -11,6 +11,7 @@
 
 | 组件 / Component | 详情 / Details |
 |---|---|
+| **型号 / Laptop** | 机械革命 耀世 16U（Mechrevo Yaoshi 16 Ultra） |
 | **CPU** | Intel Core Ultra 7 255HX (Arrow Lake, 20C: 8P+12E) |
 | **核显 / iGPU** | Intel Arrow Lake Graphics (`8086:7d67`) — 已通过 `DeviceProperties` 屏蔽 |
 | **独显 / dGPU** | NVIDIA GeForce RTX 5060 Laptop GPU (`10de:2d19`, 8 GB，独显直连，需安装 **1401 驱动**) |
